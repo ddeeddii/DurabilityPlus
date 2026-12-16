@@ -70,7 +70,7 @@ jobs:
             FLAGS+=(--prerelease)
           fi
 
-          gh release create "$VERSION" build/libs/*.jar \
+          gh release create "$VERSION" "build/libs/durabilityplus-$VERSION.jar" \
             --target "${{ github.sha }}" \
             --title "Durability Plus $VERSION" \
             --generate-notes \

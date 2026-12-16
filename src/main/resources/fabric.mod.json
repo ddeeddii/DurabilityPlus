@@ -1,0 +1,49 @@
+{
+	"schemaVersion": 1,
+	"id": "durabilityplus",
+	"version": "${version}",
+	"name": "Durability Plus",
+	"description": "Simple durability tooltips",
+	"authors": [
+		"ddeeddii"
+	],
+	"contact": {
+		"homepage": "https://modrinth.com/mod/durability-plus/",
+		"sources": "https://github.com/ddeeddii/DurabilityPlus",
+		"issues": "https://github.com/ddeeddii/DurabilityPlus/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/durabilityplus/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.d3d1.durabilityplus.client.ClientInitializer"
+		],
+		"modmenu": [
+			"com.d3d1.durabilityplus.client.ModMenuIntegration"
+		]
+	},
+	"mixins": [
+		{
+			"config": "durabilityplus.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "^26.1",
+		"java": ">=25"
+	},
+	"suggests": {
+		"modmenu": "*",
+		"cloth-config": "*"
+	},
+	"custom": {
+		"modmenu": {
+			"id": "com.ddeeddii.durabilityplus",
+			"name": "Durability Plus",
+			"description": "Adds simple and minimal durability tooltips",
+			"icon": "assets/durabilityplus/icon.png"
+		}
+	}
+}

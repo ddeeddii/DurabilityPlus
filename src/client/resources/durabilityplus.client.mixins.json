@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "com.d3d1.durabilityplus.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+			"ItemStackMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

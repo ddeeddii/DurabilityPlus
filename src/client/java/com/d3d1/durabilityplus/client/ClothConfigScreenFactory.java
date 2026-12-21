@@ -49,6 +49,12 @@ public final class ClothConfigScreenFactory {
                 .setSaveConsumer(v -> config.useVanillaSpacingUnbreakable = v)
                 .build());
 
+        general.addEntry(entries.startBooleanToggle(Component.literal("Hide Vanilla Tooltip on Blacklisted Items"), config.suppressVanillaOnBlacklisted)
+                .setDefaultValue(true)
+                .setTooltip(Component.literal("Hide vanilla durability tooltip (F3+H) on blacklisted items"))
+                .setSaveConsumer(v -> config.suppressVanillaOnBlacklisted = v)
+                .build());
+
         general.addEntry(entries.startStrList(Component.literal("Item Blacklist"), config.itemBlacklist)
                 .setDefaultValue(List.of())
                 .setTooltip(Component.literal("Item IDs to ignore (e.g. minecraft:elytra or modid:item_name)"))

@@ -59,11 +59,17 @@ public class ItemStackMixin {
 		}
 
 	// suppress vanilla f3+h durability tooltips
-    @ModifyExpressionValue(
+	@ModifyExpressionValue(
 			method = "addDetailsToTooltip",
 			at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;isDamaged()Z")
 	)
 	private boolean durabilityplus$suppressVanillaDurability(boolean original) {
+		ModConfig config = ModConfig.get();
+		// IDEA is lying, this is not always false
+		//noinspection ConstantValue
+        if (!config.suppressVanillaOnBlacklisted && config.isBlacklisted((ItemStack) (Object) this)) {
+			return original;
+		}
 		return false;
 	}
 

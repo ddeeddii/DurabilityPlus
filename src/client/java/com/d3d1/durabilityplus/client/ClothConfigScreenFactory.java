@@ -6,6 +6,10 @@ import me.shedaniel.clothconfig2.api.ConfigEntryBuilder;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
 public final class ClothConfigScreenFactory {
     private ClothConfigScreenFactory() {}
 
@@ -43,6 +47,18 @@ public final class ClothConfigScreenFactory {
                 .setDefaultValue(false)
                 .setTooltip(Component.literal("Same as above but for the 'Unbreakable' text"))
                 .setSaveConsumer(v -> config.useVanillaSpacingUnbreakable = v)
+                .build());
+
+        general.addEntry(entries.startStrList(Component.literal("Item Blacklist"), config.itemBlacklist)
+                .setDefaultValue(List.of())
+                .setTooltip(Component.literal("Item IDs to ignore (e.g. minecraft:elytra or modid:item_name)"))
+                .setCellErrorSupplier(value -> {
+                    if (ModConfig.parseItemId(value) == null) {
+                        return Optional.of(Component.literal("Invalid item ID (expected format: namespace:item_name)"));
+                    }
+                    return Optional.empty();
+                })
+                .setSaveConsumer(v -> config.itemBlacklist = new ArrayList<>(v))
                 .build());
 
         ConfigCategory appearance = builder.getOrCreateCategory(Component.literal("Colors & Thresholds"));

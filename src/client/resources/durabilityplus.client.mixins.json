@@ -3,7 +3,8 @@
 	"package": "com.d3d1.durabilityplus.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
-			"ItemStackMixin"
+		"ItemStackMixin",
+		"MinecraftMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

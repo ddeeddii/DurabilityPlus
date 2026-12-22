@@ -55,10 +55,20 @@ public class ModConfig {
         return current;
     }
 
+    public static ModConfig reload() {
+        synchronized (ModConfig.class) {
+            ModConfig reloaded = load();
+            instance = reloaded;
+            ClientInitializer.LOGGER.info("[DurabilityPlus:config] Config reloaded.");
+            return reloaded;
+        }
+    }
+
     public static ModConfig load() {
         if (Files.exists(CONFIG_PATH)) {
             try {
-                ModConfig loaded = GSON.fromJson(Files.readString(CONFIG_PATH), ModConfig.class);
+                String raw = Files.readString(CONFIG_PATH);
+                ModConfig loaded = GSON.fromJson(raw, ModConfig.class);
                 if (loaded != null) {
                     loaded.whiteColor &= 0xFFFFFF;
                     loaded.grayColor &= 0xFFFFFF;
@@ -66,6 +76,9 @@ public class ModConfig {
                     loaded.yellowColor &= 0xFFFFFF;
                     loaded.redColor &= 0xFFFFFF;
                     loaded.rebuildBlacklist();
+                    if (!raw.equals(GSON.toJson(loaded))) {
+                        loaded.save();
+                    }
                     return loaded;
                 }
                 ClientInitializer.LOGGER.warn("[DurabilityPlus:config] {} is empty, using defaults", CONFIG_PATH);

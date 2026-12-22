@@ -27,7 +27,7 @@ public final class ModMenuIntegration implements ModMenuApi {
                     setScreen(parent);
                 },
                 Component.literal("Cloth Config API Not Installed!"),
-                Component.literal("Install Cloth Config API for an in-game config screen or edit config/durabilityplus.json manually (requires restart after changes)."),
+                Component.literal("Install Cloth Config API for an in-game config screen, or edit config/durabilityplus.json manually (press F3+T in-game to reload after changes)."),
                 Component.literal("Open Config File"),
                 CommonComponents.GUI_BACK
         );

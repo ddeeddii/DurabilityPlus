@@ -36,6 +36,10 @@ public class ItemStackMixin {
 
 		ModConfig config = ModConfig.get();
 
+		if (config.isBlacklisted(self)) {
+			return;
+		}
+
 		if (config.hideWhenFull && !self.isDamaged()) {
 			return;
 		}
@@ -50,15 +54,22 @@ public class ItemStackMixin {
 		if(tooltipFlag.isAdvanced() && !config.useVanillaSpacing){
 			builder.accept(CommonComponents.EMPTY);
 		}
+
 		// item id, components vv
 		}
 
 	// suppress vanilla f3+h durability tooltips
-    @ModifyExpressionValue(
+	@ModifyExpressionValue(
 			method = "addDetailsToTooltip",
 			at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;isDamaged()Z")
 	)
 	private boolean durabilityplus$suppressVanillaDurability(boolean original) {
+		ModConfig config = ModConfig.get();
+		// IDEA is lying, this is not always false
+		//noinspection ConstantValue
+        if (!config.suppressVanillaOnBlacklisted && config.isBlacklisted((ItemStack) (Object) this)) {
+			return original;
+		}
 		return false;
 	}
 
@@ -79,10 +90,14 @@ public class ItemStackMixin {
 			Operation<Void> original,
 			@Local(argsOnly = true) TooltipFlag tooltipFlag
 	) {
+		ModConfig config = ModConfig.get();
+		// technically this should be blacklist dependent
+		// however, for simplicity and visual parity this is kept as is
+		// so blacklisted items don't have a different spacing
 		if (dataComponentType == DataComponents.UNBREAKABLE
 				&& instance.has(DataComponents.UNBREAKABLE)
 				&& display.shows(DataComponents.UNBREAKABLE)
-				&& !ModConfig.get().useVanillaSpacingUnbreakable
+				&& !config.useVanillaSpacingUnbreakable
 		) {
 			builder.accept(CommonComponents.EMPTY);
 			original.call(instance, dataComponentType, component, display, builder);

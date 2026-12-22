@@ -27,7 +27,7 @@ import java.util.function.Consumer;
 public class ItemStackMixin {
 
 	@Inject(method = "addDetailsToTooltip", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/TooltipFlag;isAdvanced()Z"))
-	void AddDetailsToTooltip(Item.TooltipContext context, TooltipDisplay display, @Nullable Player player, TooltipFlag tooltipFlag, Consumer<Component> builder, CallbackInfo ci) {
+	 private void durabilityplus$buildCustomTooltip(Item.TooltipContext context, TooltipDisplay display, @Nullable Player player, TooltipFlag tooltipFlag, Consumer<Component> builder, CallbackInfo ci) {
 		ItemStack self = (ItemStack) (Object) this;
 
 		if (!self.isDamageableItem() || self.getMaxDamage() <= 0 || !display.shows(DataComponents.DAMAGE)) {
